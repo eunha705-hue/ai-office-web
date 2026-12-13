@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<title>AI 비서실 · 온동네</title>
+<meta name="description" content="피클 AI와 메타 뮤즈가 한 화면에서 대화하는 비서실 대시보드" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🗂%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark">🗂</span>
+    <span class="brand-text">
+      <strong>AI 비서실</strong>
+      <small>피클 AI × 메타 뮤즈</small>
+    </span>
+  </div>
+  <button id="logoutBtn" class="ghost-btn" type="button" hidden>로그아웃</button>
+</header>
+
+<main class="app-main">
+  <!-- 로그인 게이트 -->
+  <section id="loginView" class="login-view">
+    <div class="login-card">
+      <p class="eyebrow">AI OFFICE · NO.02</p>
+      <h1>웹 화면 하나에<br />두 AI를 세워 두기</h1>
+      <p class="login-desc">
+        피클 AI와 메타 뮤즈가 같은 대화방에서 답합니다.<br />
+        사람이 계정 4개를 가질 필요 없이, 로그인 하나로 시작해요.
+      </p>
+      <div id="gsiButton" class="gsi-slot"></div>
+      <p id="loginHint" class="login-hint">구글 계정으로 로그인해 주세요.</p>
+      <ul class="login-points">
+        <li><b>비서실 지시</b> — 피클 AI 또는 메타 뮤즈에게 1회 질문</li>
+        <li><b>에이전트 채팅방</b> — 4·6·8턴 자동 회의를 말풍선으로</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 앱 -->
+  <section id="appView" class="app-view" hidden>
+    <nav class="tabs" role="tablist" aria-label="화면 선택">
+      <button class="tab is-active" data-tab="office" role="tab" aria-selected="true" type="button">
+        <span aria-hidden="true">🏢</span> 비서실 지시
+      </button>
+      <button class="tab" data-tab="chat" role="tab" aria-selected="false" type="button">
+        <span aria-hidden="true">💬</span> 에이전트 채팅방
+      </button>
+    </nav>
+
+    <!-- 탭 1: 비서실 지시 -->
+    <section id="officePanel" class="panel" aria-label="비서실 지시">
+      <div class="panel-head">
+        <h2>누구에게 물을까요?</h2>
+        <p class="panel-sub">한 번의 질문을 보내고 답을 받아요. 25초마다 새 답을 확인합니다.</p>
+      </div>
+
+      <div class="target-picker" role="group" aria-label="대상 선택">
+        <button class="chip is-active" data-target="pickle" type="button">
+          <span class="chip-dot pickle"></span> 피클 AI
+        </button>
+        <button class="chip" data-target="web" type="button">
+          <span class="chip-dot muse"></span> 메타 뮤즈
+        </button>
+      </div>
+
+      <form id="officeForm" class="composer-form">
+        <label class="sr-only" for="officeInput">질문</label>
+        <textarea id="officeInput" rows="3" maxlength="4000" placeholder="예) 이번 주 블로그 글 주제 3개만 뽑아 줘"></textarea>
+        <button class="send-btn" type="submit">지시 보내기</button>
+      </form>
+
+      <p id="officeStatus" class="status-line" role="status"></p>
+      <div id="officeReplies" class="reply-list"></div>
+    </section>
+
+    <!-- 탭 2: 에이전트 채팅방 -->
+    <section id="chatPanel" class="panel" aria-label="에이전트 채팅방" hidden>
+      <div class="chat-head">
+        <div class="chat-title">
+          <h2>에이전트 채팅방</h2>
+          <p class="panel-sub">28초마다 새 대화를 불러옵니다.</p>
+        </div>
+        <div class="chat-tools">
+          <button id="tidyBtn" class="ghost-btn small" type="button">정리</button>
+          <button id="undoBtn" class="ghost-btn small" type="button">되돌리기</button>
+        </div>
+      </div>
+
+      <div id="chatFeed" class="chat-feed" aria-live="polite"></div>
+
+      <div class="composer">
+        <div class="composer-row">
+          <div class="mode-toggle" role="group" aria-label="질문 방식">
+            <button type="button" data-mode="single">💬 1회 질문</button>
+            <button type="button" data-mode="meeting" class="is-active">🤝 자동 회의</button>
+          </div>
+          <div class="turn-pills" id="turnPills" role="group" aria-label="회의 턴 수">
+            <button type="button" data-turns="4" class="is-active">4턴</button>
+            <button type="button" data-turns="6">6턴</button>
+            <button type="button" data-turns="8">8턴</button>
+          </div>
+        </div>
+        <form id="chatForm" class="composer-form inline">
+          <label class="sr-only" for="chatInput">지시</label>
+          <textarea id="chatInput" rows="1" maxlength="4000" placeholder="지시를 적어 주세요"></textarea>
+          <button class="send-btn round" type="submit" aria-label="보내기">↑</button>
+        </form>
+        <p id="chatStatus" class="status-line" role="status">다음 답변을 기다려요</p>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
