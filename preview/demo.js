@@ -1,5 +1,12 @@
 /* 레이아웃 확인용 데모 — 실제 서비스 파일이 아닙니다. (배포 전 삭제) */
 (function () {
+  var isLoginPreview = location.search.indexOf("login") >= 0;
+  if (isLoginPreview) {
+    sessionStorage.removeItem("ai_office_session");
+    sessionStorage.removeItem("ai_office_email");
+    window.AI_OFFICE_CONFIG = { RELAY_URL: "https://preview.local", GOOGLE_CLIENT_ID: "" };
+    return;
+  }
   sessionStorage.setItem("ai_office_session", "demo");
   sessionStorage.setItem("ai_office_email", "eunha705@gmail.com");
 

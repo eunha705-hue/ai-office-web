@@ -244,9 +244,10 @@
   }
 
   function stripMeetingHeader(text) {
-    return String(text || "")
-      .replace(/^\[자동 회의 \d+\/\d+\]\s*주제:\s*/, "")
-      .trim();
+    var value = String(text || "");
+    var match = value.match(/^\[자동 회의 \d+\/\d+\]\s*주제:[^\n]*\n*/);
+    if (match) return value.slice(match[0].length).trim();
+    return value.trim();
   }
 
   function renderOffice() {
