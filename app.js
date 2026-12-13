@@ -606,10 +606,12 @@
     bind();
 
     if (!RELAY) {
+      $("gsiButton").hidden = true;
       setHint("config.js의 RELAY_URL이 비어 있어요. Render 주소를 넣어 주세요.", true);
       return;
     }
     if (!CLIENT_ID) {
+      $("gsiButton").hidden = true;
       setHint("config.js의 GOOGLE_CLIENT_ID가 비어 있어요. Google Cloud의 웹 클라이언트 ID를 넣어 주세요.", true);
       return;
     }
